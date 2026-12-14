@@ -17,7 +17,6 @@ use JeffersonGoncalves\Filament\Skeleton\SkeletonServiceProvider;
 use JeffersonGoncalves\Filament\Skeleton\Tests\Fixtures\TestPanelProvider;
 use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
-use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 
 abstract class TestCase extends Orchestra
 {
@@ -26,7 +25,6 @@ abstract class TestCase extends Orchestra
         // Version-specific providers: Filament 4+ has the Schemas provider; Filament 3 views need @capture.
         $versionSpecific = array_values(array_filter([
             SchemasServiceProvider::class,
-            BladeCaptureDirectiveServiceProvider::class,
         ], 'class_exists'));
 
         return [
